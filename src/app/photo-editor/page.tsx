@@ -84,7 +84,7 @@ export default function PhotoEditorPage() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const snapshot = JSON.stringify(canvas.toJSON(["name"]));
+    const snapshot = JSON.stringify(canvas.toObject());
     const current = historyRef.current;
     const index = historyIndexRef.current;
 
@@ -129,7 +129,7 @@ export default function PhotoEditorPage() {
     const onCropDown = (event: any) => {
       if (!cropModeRef.current) return;
 
-      const point = canvas.getPointer(event.e);
+      const point = canvas.getScenePoint(event.e);
       cropStartRef.current = { x: point.x, y: point.y };
 
       if (cropRectRef.current) {
@@ -158,7 +158,7 @@ export default function PhotoEditorPage() {
     const onCropMove = (event: any) => {
       if (!cropModeRef.current || !cropStartRef.current) return;
 
-      const point = canvas.getPointer(event.e);
+      const point = canvas.getScenePoint(event.e);
       const start = cropStartRef.current;
       const rect = cropRectRef.current;
 
@@ -182,7 +182,7 @@ export default function PhotoEditorPage() {
     canvas.on("mouse:move", onCropMove);
     canvas.on("mouse:up", onCropUp);
 
-    historyRef.current = [JSON.stringify(canvas.toJSON(["name"]))];
+    historyRef.current = [JSON.stringify(canvas.toObject())];
     historyIndexRef.current = 0;
 
     setReady(true);
@@ -956,3 +956,5 @@ export default function PhotoEditorPage() {
     </main>
   );
 }
+
+
