@@ -1,7 +1,6 @@
 
 import { NextRequest, NextResponse } from "next/server";
 
-export const runtime = "nodejs";
 export const maxDuration = 120;
 
 const MODEL = "gemini-3.1-flash-image";
